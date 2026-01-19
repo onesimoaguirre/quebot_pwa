@@ -1,8 +1,15 @@
+import ReloadPrompt from './a2ui/components/ReloadPrompt'
 import './App.css'
 
 const App = () => {
   return (
-    <h1>App</h1>
+    <>
+      {/* Tu Router o Layout principal */}
+      <h1>QueBot PWA</h1>
+
+      {/* El prompt se renderiza "flotando" sobre tu app */}
+      <ReloadPrompt />
+    </>
   )
 }
 
