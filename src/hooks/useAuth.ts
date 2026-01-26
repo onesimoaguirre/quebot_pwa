@@ -5,7 +5,7 @@ import { onAuthStateChanged, signInAnonymously } from 'firebase/auth';
 // Importamos el TIPO (solo para chequeo de TypeScript)
 import type { User } from 'firebase/auth';
 
-import { auth } from '../config/firebase';
+import { auth } from '../config/firebase.ts';
 export const useAuth = () => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ export const useAuth = () => {
         } catch (error) {
             console.error("Error en login anónimo", error);
         }
-    }
+    };
 
     return { user, loading, loginAnonymously };
 };

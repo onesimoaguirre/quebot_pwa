@@ -1,4 +1,4 @@
-import ReloadPrompt from './a2ui/components/ReloadPrompt'
+import ReloadPrompt from './a2ui/components/ReloadPrompt.tsx'
 import './App.css'
 
 const App = () => {

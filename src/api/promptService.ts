@@ -1,5 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/firebase.ts';
+import { APP_CONSTANTS } from '../config/constants.ts';
 
 export interface PromptConfig {
     text: string;
@@ -14,7 +15,7 @@ export interface PromptConfig {
 export const getSystemPrompt = async (verticalId: string): Promise<PromptConfig | null> => {
     try {
         // Referencia a la colección 'system_prompts'
-        const promptRef = doc(db, 'system_prompts', verticalId);
+        const promptRef = doc(db, APP_CONSTANTS.COLLECTIONS.PROMPTS, verticalId);
         const snapshot = await getDoc(promptRef);
 
         if (snapshot.exists()) {
